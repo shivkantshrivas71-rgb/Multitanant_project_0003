@@ -1,0 +1,13 @@
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.log

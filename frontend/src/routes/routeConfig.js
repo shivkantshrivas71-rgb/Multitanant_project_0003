@@ -1,0 +1,49 @@
+import { ROLES } from "../utils/constants";
+
+export const ROUTES = {
+  HOME: "/",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  VERIFY_EMAIL: "/verify-email",
+  VERIFY_OTP: "/verify-otp",
+  FORGOT_PASSWORD: "/forgot-password",
+  RESET_PASSWORD: "/reset-password",
+  ACCEPT_INVITE: "/accept-invite",
+  ACCEPT_INVITATION: "/accept-invitation",
+
+  SUPER_ADMIN_DASHBOARD: "/super-admin/dashboard",
+  SUPER_ADMIN_COMPANIES: "/super-admin/companies",
+  SUPER_ADMIN_ADD_COMPANY: "/super-admin/companies/add",
+
+  COMPANY_ADMIN_DASHBOARD: "/company-admin/dashboard",
+  COMPANY_ADMIN_BUSINESS_DATA: "/company-admin/business-data",
+  COMPANY_ADMIN_KNOWLEDGE: "/company-admin/knowledge",
+  COMPANY_ADMIN_USERS: "/company-admin/users",
+  COMPANY_ADMIN_CREATE_USER: "/company-admin/users/create",
+  COMPANY_ADMIN_CHATBOT: "/company-admin/chatbot-settings",
+  COMPANY_ADMIN_REPORTS: "/company-admin/reports",
+  COMPANY_ADMIN_PROFILE: "/company-admin/profile",
+
+  USER_DASHBOARD: "/user/dashboard",
+  USER_ASK_COMPANY_AI: "/user/ask-company-ai",
+  CHATBOT: "/chatbot",
+};
+
+export const ROLE_ROUTE_PERMISSIONS = {
+  [ROUTES.SUPER_ADMIN_DASHBOARD]: [ROLES.SUPER_ADMIN],
+  [ROUTES.SUPER_ADMIN_COMPANIES]: [ROLES.SUPER_ADMIN],
+  [ROUTES.SUPER_ADMIN_ADD_COMPANY]: [ROLES.SUPER_ADMIN],
+
+  [ROUTES.COMPANY_ADMIN_DASHBOARD]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_BUSINESS_DATA]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_KNOWLEDGE]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_USERS]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_CREATE_USER]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_CHATBOT]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_REPORTS]: [ROLES.COMPANY_ADMIN],
+  [ROUTES.COMPANY_ADMIN_PROFILE]: [ROLES.COMPANY_ADMIN],
+
+  [ROUTES.USER_DASHBOARD]: [ROLES.USER],
+  [ROUTES.USER_ASK_COMPANY_AI]: [ROLES.USER, ROLES.COMPANY_ADMIN],
+  [ROUTES.CHATBOT]: [ROLES.USER],
+};

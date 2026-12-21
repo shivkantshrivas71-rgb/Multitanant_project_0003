@@ -1,0 +1,92 @@
+.cad { padding: 24px; display: flex; flex-direction: column; gap: 24px; font-family: inherit; }
+
+/* Hero */
+.cad-hero {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  padding: 28px 32px; border-radius: 20px; color: #fff;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.25);
+}
+.cad-hero-left { display: flex; align-items: center; gap: 18px; }
+.cad-avatar {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 26px; font-weight: 700; background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.5);
+}
+.cad-hero-greet { margin: 0; opacity: 0.85; font-size: 14px; }
+.cad-hero-title { margin: 2px 0 6px; font-size: 26px; font-weight: 700; }
+.cad-hero-sub { margin: 0; display: flex; align-items: center; gap: 8px; opacity: 0.95; }
+.cad-badge {
+  background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+}
+.cad-hero-btn {
+  background: #fff; color: #4f46e5; padding: 12px 22px; border-radius: 12px;
+  font-weight: 600; text-decoration: none; transition: transform .2s, box-shadow .2s;
+}
+.cad-hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+/* Stats */
+.cad-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.cad-stat {
+  display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 16px;
+  background: var(--card-bg, #fff); border: 1px solid var(--border-color, #eef0f4);
+  box-shadow: 0 2px 10px rgba(15,23,42,0.04); transition: transform .2s, box-shadow .2s;
+}
+.cad-stat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+.cad-stat-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; }
+.cad-stat-label { margin: 0; font-size: 13px; color: var(--text-muted, #6b7280); }
+.cad-stat-value { margin: 4px 0 0; font-size: 26px; font-weight: 700; color: var(--text-color, #111827); }
+
+.cad-blue   .cad-stat-icon, .cad-action.cad-blue   .cad-action-icon { background: #e0e7ff; }
+.cad-green  .cad-stat-icon, .cad-action.cad-green  .cad-action-icon { background: #dcfce7; }
+.cad-purple .cad-stat-icon, .cad-action.cad-purple .cad-action-icon { background: #f3e8ff; }
+.cad-orange .cad-stat-icon, .cad-action.cad-orange .cad-action-icon { background: #ffedd5; }
+
+.cad-skeleton {
+  display: inline-block; width: 60px; height: 24px; border-radius: 6px;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%; animation: cad-shimmer 1.2s infinite;
+}
+@keyframes cad-shimmer { to { background-position: -200% 0; } }
+
+/* Cards */
+.cad-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.cad-card {
+  background: var(--card-bg, #fff); border: 1px solid var(--border-color, #eef0f4);
+  border-radius: 18px; padding: 24px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+}
+.cad-card-head { display: flex; justify-content: space-between; align-items: center; }
+.cad-card-title { margin: 0 0 18px; font-size: 18px; font-weight: 700; color: var(--text-color, #111827); }
+
+/* Quick actions */
+.cad-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.cad-action {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px;
+  border: 1px solid var(--border-color, #eef0f4); text-decoration: none; color: inherit;
+  transition: all .2s;
+}
+.cad-action:hover { border-color: #6366f1; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(99,102,241,0.12); }
+.cad-action-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; margin-bottom: 4px; }
+.cad-action-title { font-weight: 600; color: var(--text-color, #111827); }
+.cad-action-desc { font-size: 13px; color: var(--text-muted, #6b7280); }
+
+/* Progress */
+.cad-progress-text { font-weight: 700; color: #4f46e5; margin-bottom: 18px; }
+.cad-progress { height: 8px; background: #eef0f4; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+.cad-progress > div { height: 100%; background: linear-gradient(90deg, #4f46e5, #db2777); border-radius: 999px; transition: width .6s; }
+.cad-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.cad-steps li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-muted, #6b7280); }
+.cad-steps li.done { color: var(--text-color, #111827); }
+.cad-check {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid #d1d5db;
+  display: grid; place-items: center; font-size: 12px; color: #fff; flex-shrink: 0;
+}
+.cad-steps li.done .cad-check { background: #22c55e; border-color: #22c55e; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .cad-grid { grid-template-columns: 1fr; }
+  .cad-hero { padding: 22px; }
+  .cad-hero-title { font-size: 22px; }
+}
